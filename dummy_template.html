@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+  <head>
+      {% block head %}
+        <meta charset="utf-8">
+        <style media="print">
+        </style>
+        <style type="text/css">
+        {% include "styles/lettres.css" %}
+        </style>
+        <title>{% block title %}{% endblock %}</title>
+        <meta name="description" content="Invoice demo sample">
+        <meta name="author" content="dummyD">
+      {% endblock %}
+  </head>
+
+  <body>
+  <div class="page-header page-header-left">
+    {% block page_header_left%}
+    {% endblock %}
+  </div>
+  <div class="page-header page-header-right">
+    {% block page_header_right%}
+    {% endblock %}
+  </div>
+  <div id="footer" class="page-footer">
+    {% include "adresse.html" %}
+  </div>
+    <aside>
+      <address id="from">
+        {% block address_from %}
+        {% include "entete_service.html" %}
+        {% endblock %}
+      </address>
+
+      <address id="to">
+        {% block address_to %}
+        Our awesome developers
+        From all around the world
+        Earth
+        {% endblock %}
+      </address>
+    </aside>
+
+    <aside>
+      <dl id="informations">
+        {% block informations %}
+          Weasyprint [ <b></b>y Kozea ]
+          107 boulevard de Stalingrad
+          69100 Villeurbanne City
+          France
+        {% endblock %}
+      </dl>
+
+      <dl id="date">
+        {% block date %}
+        Our awesome developers
+        From all around the world
+        Earth
+        {% endblock %}
+      </dl>
+    </aside>
+      <dl>
+        {% block titre %}
+          <p><b>RETRIBUTION DES PRESTATIONS D'UTILITE PUBLIQUE FOURNIES DANS LE CADRE DE L'ACCORD DE PRESTATIONS,
+           EXERCICE {{end_year}} - {{start_year}}</b></p>
+        {% endblock %}
+
+      </dl>
+      <dl>
+        {% block concerne %}
+        {% endblock %}
+      </dl>
+
+    <div id="content">
+      {% block content %}
+        <table>
+          <thead>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Website design</td>
+              <td>34.20</td>
+              <td>100</td>
+              <td>3,420.00</td>
+            </tr>
+            <tr>
+              <td>Website development</td>
+              <td>€45.50</td>
+              <td>100</td>
+              <td>€4,550.00</td>
+            </tr>
+            <tr>
+              <td>Website integration</td>
+              <td>€25.75</td>
+              <td>100</td>
+              <td>€2,575.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table id="total">
+          <thead>
+            <th>Due by</th>
+            <th>Account number</th>
+            <th>Total due</th>
+          </thead>
+          <tbody>
+            <tr>
+              <td>May 10, 2018</td>
+              <td>132 456 789 012</td>
+              <td>€10,545.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+      {% endblock %}
+    </div>
+
+  </body>
+</html>

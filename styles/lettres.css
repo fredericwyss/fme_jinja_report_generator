@@ -1,0 +1,226 @@
+@page {
+    size: A4 portrait;
+    margin-right: 1cm;
+    margin-left: 1cm;
+    margin-bottom : 2cm;
+
+    @bottom-right {
+        content : "Page - " counter(page) " - sur " counter(pages);
+        transform : translate(-0.2cm, -0.5cm);
+    }
+}
+
+@media print {
+  table.no-border {
+    border: 0 !important;
+  }
+}
+.page {
+    page-break-after: always;
+  }
+.page-without-header ~ .page-header {
+    visibility:hidden;
+display: none;
+  }
+ .page-without-footer ~ .page-footer {
+    visibility:hidden;
+display: none;
+  }
+
+.page-header {
+    position: fixed;
+    top: 0mm;
+    width: 100%;
+    }
+    .page-header-right {
+        max-width: 40%;
+        text-align:right;
+        transform : translate(145%,-1.5cm);
+    }
+    .page-header-left {
+        max-width: 40%;
+        transform : translate(0%, -1.5cm);
+    }
+.page-footer {
+    position: fixed;
+    bottom: -15mm;
+    width: 100%;
+    font-family: 'Arial';
+	font: size 5;
+	color:grey;
+  }
+input[type="checkbox"] {
+box-sizing: border-box;
+background-clip: content-box;
+  height: 1.2em;
+  width: 1.0em;
+  display: inline-block;
+  border: black 1px solid;
+  margin : 0 1em;
+}
+input[type="checkbox"]:checked:after {
+  content: 'X';
+  font-style :  bold center;
+  color:black;
+}
+.tab {
+font-family: 'Arial';
+font-size:9pt;
+color:black;
+}
+html {
+font-family: 'Arial';
+font-size:9pt;
+color:black;
+}
+html aside {
+    display: absolute;
+    margin-bottom: 20px;
+    width:100%;
+    }
+    html aside address {
+        font-style:normal;
+        width:100%;
+        }
+        html aside address img{
+                width : 100%;
+                max-width :  30%;
+            }
+      html aside address#from {
+        font-size:9pt;
+      }
+      html aside address#to {
+                max-width :  40%;
+          transform: translate(150%, -20px);
+        font-size:11pt;
+        word-wrap: break-word;
+      }
+      html aside dl {
+
+        width:100%;
+        font-style:normal;
+      }
+        html aside dl#informations {
+            max-width:60%;
+            font-size:7pt;
+        }
+        html  aside dl#date {
+            transform: translate(60%, 0%);
+        }
+    html dl#titre {
+    }
+    html dl#concerne {
+    }
+ hr {
+    border: none;
+    border-top: 3px double #333;
+    color: #333;
+    overflow: visible;
+    text-align: center;
+    height: 5px;
+}
+table {
+    width:100%;
+    border-collapse: collapse;
+}
+table, td, tr{
+    vertical-align:text-center;
+    border:  1px solid black;
+}
+table.no-border{
+    border-collapse:collapse ;
+    border: none;
+}
+table.no-border tr{
+    border-collapse:collapse ;
+    border: none;
+}
+table.no-border td{
+    border-collapse:collapse ;
+    border: none;
+}
+table.fixed {
+  table-layout: fixed ;
+}
+p {
+    justify-content: space-between; 
+}
+thead{
+    font-weight:bold;
+    text-align:center;
+}
+tr.valeurs>td {
+    font-weight:normal;
+}
+td {
+    padding-right: 5px;
+    padding-left : 5px;
+}
+td.left-bottom {
+    text-align:left;
+    vertical-align:bottom;
+}
+td.left-top {
+    text-align:left;
+    vertical-align:top;
+}
+tbody {
+  text-align:right;
+}
+tr.valeurs>td.bold {
+    font-weight: bold
+}
+tr.LINE{
+    height:0px;
+  padding : 0px;
+  margin : 0px;
+    border-bottom: 2px solid black;
+  border-left : 0px solid black;
+
+}
+tr.section_title,td.section_title {
+  font-weight:bold;
+  font-style:italic;
+  text-align:left;
+  height:50px;
+  border-bottom-style : none;
+    font-size:14;
+}
+tr.total>td {
+  margin-top : 25px;
+  border-bottom: 1px solid black;
+  border-top: 1px solid black;
+}
+.left {
+    text-align:left;
+}
+.signature {
+    width: 4cm;
+    align:right;
+    text-align:center;
+    margin-left:12cm;
+}
+.signature_image {
+      max-width:4cm;
+      max-height:3cm
+      width: auto;
+      height: auto;
+}
+.right_block{
+    float : right;
+    max-width :  40%;
+    word-wrap: break-word;
+}
+.left_block{
+    float : left;
+    max-width :  50%;
+    word-wrap: break-word;
+}
+
+
+.logo-image {
+  max-width:4cm;
+  max-height:3cm
+  width: auto;
+  height: auto;
+}
